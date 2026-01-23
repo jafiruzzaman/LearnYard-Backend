@@ -1,12 +1,12 @@
 {
   "name": "backend",
-  "main": "src/index.ts",
+  "main": "src/server.ts",
   "type": "module",
   "author": "Mohammad-Jafiruzzaman",
   "license": "Apache-2.0",
   "scripts": {
-    "dev": "bun run --watch ./src/index.ts",
-    "start": "bun start ./dist/index.js"
+    "dev": "bun run --watch ./src/server.ts",
+    "start": "bun start ./dist/server.js"
   },
   "private": true,
   "devDependencies": {
