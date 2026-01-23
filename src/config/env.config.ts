@@ -70,7 +70,6 @@ export const env: EnvConfig = {
 
 	stripe: {
 		secretKey: required('STRIPE_SECRET_KEY'),
-		webhookSecret: required('STRIPE_WEBHOOK_SECRET'),
 		currency: process.env.STRIPE_CURRENCY || 'usd',
 		successUrl: required('STRIPE_SUCCESS_URL'),
 		cancelUrl: required('STRIPE_CANCEL_URL'),

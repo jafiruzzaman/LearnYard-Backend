@@ -44,7 +44,6 @@ export interface EnvConfig {
 	};
 	stripe: {
 		secretKey: string;
-		webhookSecret: string;
 		currency: string;
 		successUrl: string;
 		cancelUrl: string;
