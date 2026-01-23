@@ -50,6 +50,7 @@ export const env: EnvConfig = {
 
 	cookies: {
 		name: process.env.COOKIE_NAME || 'learnyard_auth',
+		secret: required('COOKIE_SECRET'),
 		domain: required('COOKIE_DOMAIN'),
 		secure: toBoolean(process.env.COOKIE_SECURE) as boolean,
 		httpOnly: true,
