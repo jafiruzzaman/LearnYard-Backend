@@ -28,6 +28,7 @@ export interface EnvConfig {
 	};
 	cookies: {
 		name: string;
+		secret: string;
 		domain: string;
 		secure: boolean;
 		httpOnly: boolean;
