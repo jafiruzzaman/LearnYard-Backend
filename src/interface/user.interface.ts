@@ -8,7 +8,7 @@ export interface IUser {
 	email: string;
 	password: string;
 	refreshToken: string;
-	role: string[];
+	role: string;
 	isVerified: boolean;
 	isActive: boolean;
 }
