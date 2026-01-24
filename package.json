@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "scripts": {
     "dev": "bun run --watch ./src/server.ts",
-    "start": "bun start ./dist/server.js"
+    "start": "bun start ./dist/server.js",
+    "test": "jest --watchAll"
   },
   "private": true,
   "devDependencies": {

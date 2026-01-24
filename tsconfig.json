@@ -6,7 +6,7 @@
     "paths": {
       "@/*": ["src/*"]
     },
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "dist",
     // Environment setup & latest features
     "lib": ["ESNext"],
@@ -17,7 +17,7 @@
     "allowJs": true,
 
     // Bundler mode
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
@@ -39,6 +39,6 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
-  "include": ["src/**/*"], // only include src
+  "include": ["src/**/*","test"], // only include src
   "exclude": ["node_modules", "dist", "eslint.config.ts"]
 }

@@ -82,7 +82,7 @@ app.get('/health', (_req: Request, res: Response) => {
 
 /* ====================================== Root Route ====================================== */
 // TODO: Add Root Route
-app.use('/api/v1',authRoues)
+app.use('/api/v1/auth',authRoues)
 /* ====================================== Root Route ====================================== */
 // TODO: Add Global Error Handler
 

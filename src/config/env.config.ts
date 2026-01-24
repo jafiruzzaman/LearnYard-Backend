@@ -30,6 +30,7 @@ export const env: EnvConfig = {
 
 	db: {
 		uri: required('MONGODB_URI'),
+		test_uri: required('MONGODB_URI_TEST'),
 		name: required('MONGODB_DB_NAME'),
 		poolSize: toNumber(process.env.MONGODB_POOL_SIZE, 10),
 		connectionTimeOut: toNumber(process.env.MONGODB_CONNECTION_TIMEOUT, 3000),
