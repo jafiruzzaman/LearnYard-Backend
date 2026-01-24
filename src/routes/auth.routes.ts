@@ -20,8 +20,8 @@ const authService = new AuthService(userRepository);
 const authController = new AuthController(authService);
 
 /* ====================================== Public Routes ====================================== */
-router.post('/auth/register', authController.register);
-router.post('/auth/login', authController.login);
+router.post('/register', authController.register);
+router.post('/login', authController.login);
 
 /* ====================================== Export ====================================== */
 export const authRoues = router;

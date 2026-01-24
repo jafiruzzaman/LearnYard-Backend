@@ -25,7 +25,7 @@ export class AuthService extends BaseService<IUser> {
 	}
 
 	/* ====================================== Register ====================================== */
-	async register(payload: RegisterDTO): Promise<IUser> {
+	async register(payload: RegisterDTO): Promise<Omit<IUser, 'password'>> {
 		const existingUser = await this.userRepo.findOne({
 			email: payload.email,
 		});
@@ -43,7 +43,13 @@ export class AuthService extends BaseService<IUser> {
 			isActive: true,
 		});
 
-		return user;
+		// Convert to plain object
+		// @ts-ignore
+		const userObj = user.toObject ? user.toObject() : { ...user };
+
+		// Remove password
+		const { password, ...safeUser } = userObj;
+		return safeUser;
 	}
 
 	/* ====================================== Login ====================================== */

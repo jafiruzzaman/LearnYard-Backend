@@ -11,6 +11,7 @@ export interface EnvConfig {
 	};
 	db: {
 		uri: string;
+		test_uri: string;
 		name: string;
 		poolSize: number;
 		connectionTimeOut: number;

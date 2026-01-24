@@ -29,6 +29,8 @@ export class AuthController extends BaseController {
 				data: user,
 			});
 		} catch (error) {
+			console.log(`🔐 Register Error: ${error}`);
+
 			next(error);
 		}
 	};
@@ -54,6 +56,7 @@ export class AuthController extends BaseController {
 					data: result,
 				});
 		} catch (error) {
+			console.log(`🔐 Login Error: ${error}`);
 			next(error);
 		}
 	};
