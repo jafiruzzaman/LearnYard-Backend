@@ -15,6 +15,7 @@ import morgan from 'morgan';
 import { randomUUID } from 'crypto';
 /* ====================================== Custom Modules ====================================== */
 import { env } from '@/config/env.config';
+import { authRoues } from '@/routes/auth.routes';
 
 /* ====================================== Express App ====================================== */
 const app: Application = express();
@@ -81,7 +82,7 @@ app.get('/health', (_req: Request, res: Response) => {
 
 /* ====================================== Root Route ====================================== */
 // TODO: Add Root Route
-
+app.use('/api/v1',authRoues)
 /* ====================================== Root Route ====================================== */
 // TODO: Add Global Error Handler
 
