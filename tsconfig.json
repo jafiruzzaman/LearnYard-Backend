@@ -22,6 +22,11 @@
     "verbatimModuleSyntax": true,
     "noEmit": true,
 
+
+    // DTOs
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
     // Best practices
     "strict": true,
     "skipLibCheck": true,
