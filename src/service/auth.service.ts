@@ -75,13 +75,20 @@ export class AuthService extends BaseService<IUser> {
 			role: user.role,
 		});
 
-		// Remove password before returning user
-		const { password, ...safeUser } = user as IUser & {
-			password: string;
+		// Convert Mongoose doc to plain object and remove password
+		// Prepare clean user object
+		const userData = {
+			_id: user._id,
+			firstName: user.firstName,
+			lastName: user.lastName,
+			email: user.email,
+			role: user.role,
+			isActive: user.isActive,
+			isVerified: user.isVerified,
+			refreshToken: user.refreshToken,
 		};
-
 		return {
-			user: safeUser,
+			user: userData,
 			accessToken,
 			refreshToken,
 		};

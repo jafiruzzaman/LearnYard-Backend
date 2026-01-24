@@ -31,7 +31,6 @@ const userSchema = new Schema<IUser>(
 		password: {
 			type: String,
 			required: true,
-			select: false,
 		},
 		role: {
 			type: String,
@@ -55,5 +54,4 @@ const userSchema = new Schema<IUser>(
 		timestamps: true,
 	}
 );
-userSchema.index({ email: 1 }, { unique: true });
 export const UserModel = model<IUser>('User', userSchema);
