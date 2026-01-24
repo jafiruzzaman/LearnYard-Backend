@@ -33,9 +33,13 @@ export class BaseController<T> {
 		}
 	};
 
-	getAll = async (req: Request, res: Response, next: NextFunction) => {
+	getAll = async (
+		req: Request,
+		res: Response,
+		next: NextFunction
+	): Promise<void> => {
 		try {
-			const result = await this.service.findAll();
+			const result = await this.service.findMany();
 			res.json(result);
 		} catch (error) {
 			next(error);
@@ -43,7 +47,7 @@ export class BaseController<T> {
 	};
 	update = async (req: Request, res: Response, next: NextFunction) => {
 		try {
-			const result = await this.service.findByIdAndUpdate(
+			const result = await this.service.updateById(
 				req.params.id as string,
 				req.body
 			);
@@ -57,9 +61,7 @@ export class BaseController<T> {
 	};
 	delete = async (req: Request, res: Response, next: NextFunction) => {
 		try {
-			const result = await this.service.findByIdAndDelete(
-				req.params.id as string
-			);
+			const result = await this.service.deleteById(req.params.id as string);
 			if (!result) {
 				return res.status(404).json({ message: 'Resource Not Found' });
 			}
