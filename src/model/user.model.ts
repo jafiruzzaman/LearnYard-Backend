@@ -3,7 +3,7 @@
  */
 
 /* ====================================== Node Modules ====================================== */
-import { Schema, model, type InferSchemaType } from 'mongoose';
+import { Schema, model } from 'mongoose';
 
 /* ====================================== Custom Modules ====================================== */
 import type { IUser } from '@/interface/user.interface';
@@ -56,4 +56,4 @@ const userSchema = new Schema<IUser>(
 	}
 );
 userSchema.index({ email: 1 }, { unique: true });
-export default model<IUser>('User', userSchema);
+export const UserModel = model<IUser>('User', userSchema);
