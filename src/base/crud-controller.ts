@@ -7,7 +7,7 @@ import type { NextFunction, Request, Response } from 'express';
 /* ====================================== Custom Modules ====================================== */
 import type { BaseService } from './base-service';
 
-export class BaseController<T> {
+export class CrudController<T> {
 	constructor(protected service: BaseService<T>) {}
 
 	create = async (req: Request, res: Response, next: NextFunction) => {
