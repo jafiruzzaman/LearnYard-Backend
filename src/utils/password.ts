@@ -10,7 +10,7 @@ import { env } from '@/config/env.config';
 
 /* ====================================== Hashed-Password ====================================== */
 export const hashedPassword = async (password: string): Promise<string> => {
-  return bcrypt.hash(password, env.security.saltRounds);
+	return await bcrypt.hash(password, env.security.saltRounds);
 };
 
 /* ====================================== Compare-Password ====================================== */

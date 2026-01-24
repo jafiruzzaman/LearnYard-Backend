@@ -1,10 +1,10 @@
 /**
  * @copyright 2026 Mohammad-Jafiruzzaman
  */
+import 'reflect-metadata';
 
 /* ====================================== Node Modules ====================================== */
 import type { Server } from 'http';
-
 /* ====================================== Custom Modules ====================================== */
 import { connectDB } from '@/database/database';
 import { app } from '@/app/app';
