@@ -2,34 +2,43 @@
  * @copyright 2026 Mohammad-Jafiruzzaman
  */
 
+/* ====================================== Types ====================================== */
+import type { QueryFilter, UpdateQuery } from 'mongoose';
+
 /* ====================================== Base Repository ====================================== */
-import type { BaseRepository } from '@/base/base-repository.ts';
+import type { BaseRepository } from '@/base/base-repository';
 
+/* ====================================== Base Service ====================================== */
 export class BaseService<T> {
-	constructor(protected repo: BaseRepository<T>) {}
-	/* ====================================== Create ====================================== */
+	constructor(protected readonly repo: BaseRepository<T>) {}
 
+	/* ====================================== Create ====================================== */
 	create(data: Partial<T>): Promise<T> {
 		return this.repo.create(data);
 	}
-	/* ====================================== find By Id ====================================== */
+
+	/* ====================================== Find By Id ====================================== */
 	findById(id: string): Promise<T | null> {
 		return this.repo.findById(id);
 	}
-	/* ====================================== find One ====================================== */
-	findOne(id: object = {}): Promise<T | null> {
-		return this.repo.findOne(id);
+
+	/* ====================================== Find One ====================================== */
+	findOne(filter: QueryFilter<T>): Promise<T | null> {
+		return this.repo.findOne(filter);
 	}
-	/* ====================================== find all ====================================== */
-	findAll(filter: object = {}): Promise<T[] | null> {
-		return this.repo.findMany();
+
+	/* ====================================== Find Many ====================================== */
+	findMany(filter: QueryFilter<T> = {}): Promise<T[]> {
+		return this.repo.findMany(filter);
 	}
-	/* ====================================== find By Id and Delete ====================================== */
-	findByIdAndUpdate(id: string, data: Partial<T>): Promise<T | null> {
-		return this.repo.updateById(id, data);
+
+	/* ====================================== Update By Id ====================================== */
+	updateById(id: string, payload: UpdateQuery<T>): Promise<T | null> {
+		return this.repo.updateById(id, payload);
 	}
-	/* ====================================== find By Id and Delete ====================================== */
-	findByIdAndDelete(id: string): Promise<T | null> {
+
+	/* ====================================== Delete By Id ====================================== */
+	deleteById(id: string): Promise<T | null> {
 		return this.repo.deleteById(id);
 	}
 }
