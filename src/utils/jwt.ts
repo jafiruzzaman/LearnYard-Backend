@@ -13,14 +13,15 @@ import type { JwtPayload } from '@/interface/jwt.interface';
 /* ====================================== JWT Utils ====================================== */
 export const signAccessToken = (payload: JwtPayload): string => {
 	const options: SignOptions = {
-		expiresIn: Number(env.jwt.accessTokenExpiresIn),
+		expiresIn: env.jwt.accessTokenExpiresIn as any,
 	};
+
 	return jwt.sign(payload, env.jwt.accessTokenSecret, options);
 };
 
 export const signRefreshToken = (payload: JwtPayload): string => {
 	const options: SignOptions = {
-		expiresIn: Number(env.jwt.refreshTokenExpiresIn),
+		expiresIn: env.jwt.refreshTokenExpiresIn as any,
 	};
 	return jwt.sign(payload, env.jwt.refreshTokenSecret, options);
 };
