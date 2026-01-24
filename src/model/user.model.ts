@@ -35,8 +35,8 @@ const userSchema = new Schema<IUser>(
 		},
 		role: {
 			type: String,
-			enum: ['STUDENT', 'INSTRUCTOR', 'ADMIN'],
-			default: 'STUDENT',
+			enum: ['student', 'instructor', 'admin'],
+			default: 'student',
 		},
 		isVerified: {
 			type: Boolean,

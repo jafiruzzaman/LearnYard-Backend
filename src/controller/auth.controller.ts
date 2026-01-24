@@ -14,15 +14,14 @@ import type { NextFunction, Request, Response } from 'express';
 /* ====================================== Custom Modules ====================================== */
 
 export class AuthController extends BaseController<IUser> {
-	constructor(private readonly authServer: AuthService) {
-		super(authServer);
+	constructor(private readonly authService: AuthService) {
+		super(authService);
 	}
 
 	/* ====================================== Register ====================================== */
 	register = async (req: Request, res: Response, next: NextFunction) => {
 		try {
-			const dto = await validateDTO(RegisterDTO, req.body);
-			const user = await this.authServer.register(dto);
+			const user = await this.authService.register(req.body);
 			res.status(201).json({
 				message: 'User Registered Successfully',
 				data: user,
