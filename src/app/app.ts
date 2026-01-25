@@ -16,6 +16,7 @@ import { randomUUID } from 'crypto';
 /* ====================================== Custom Modules ====================================== */
 import { env } from '@/config/env.config';
 import { authRoues } from '@/routes/auth.routes';
+import { globalErrorHandler } from '@/middlewares/error.middleware';
 
 /* ====================================== Express App ====================================== */
 const app: Application = express();
@@ -82,9 +83,9 @@ app.get('/health', (_req: Request, res: Response) => {
 
 /* ====================================== Root Route ====================================== */
 // TODO: Add Root Route
-app.use('/api/v1/auth',authRoues)
+app.use('/api/v1/auth', authRoues);
 /* ====================================== Root Route ====================================== */
 // TODO: Add Global Error Handler
-
+app.use(globalErrorHandler);
 /* ====================================== Export app ====================================== */
 export { app };
