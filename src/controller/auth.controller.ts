@@ -53,6 +53,7 @@ export class AuthController extends BaseController {
 					domain: env.cookies.domain,
 				})
 				.json({
+					success: true,
 					message: 'User Logged In Successfully',
 					data: result,
 				});
