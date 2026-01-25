@@ -1,24 +1,25 @@
 module.exports = {
-	preset: 'ts-jest',
+	preset: 'ts-jest/presets/default-esm',
 	testEnvironment: 'node',
 
-	modulePaths: ['<rootDir>/src'],
-	testMatch: ['<rootDir>/tests/**/*.test.ts'], // points to your test folder
-
-	moduleNameMapper: {
-		'^@/(.*)$': '<rootDir>/src/$1',
-	},
+	testMatch: [
+		'<rootDir>/tests/**/*.test.ts',
+		'<rootDir>/tests/**/*.test.mts'
+	],
 
 	transform: {
-		'^.+\\.ts$': 'ts-jest', // <-- THIS is important for TypeScript
+		'^.+\\.m?ts$': [
+			'ts-jest',
+			{
+				useESM: true,
+				tsconfig: 'tsconfig.json'
+			}
+		]
 	},
 
-	globals: {
-		'ts-jest': {
-			tsconfig: 'tsconfig.json',
-			useESM: true, // <-- tells ts-jest to handle ES modules
-		},
-	},
+	extensionsToTreatAsEsm: ['.ts', '.mts'],
 
-	extensionsToTreatAsEsm: ['.ts'], // <-- for ES module TS files
+	moduleNameMapper: {
+		'^@/(.*)$': '<rootDir>/src/$1'
+	}
 };
