@@ -29,16 +29,22 @@ export class validationError extends AppError {
 	}
 }
 
-/* ====================================== Auth Error Class ====================================== */
+/* ====================================== Auth-Error ====================================== */
 export class AuthError extends AppError {
 	constructor(message = 'UnAuthorized') {
 		super(message, 401);
 	}
 }
 
-/* ====================================== Auth Error Class ====================================== */
+/* ======================================  Forbidden-Error ====================================== */
 export class ForbiddenError extends AppError {
 	constructor(message = 'Forbidden') {
 		super(message, 403);
+	}
+}
+/* ====================================== Conflict-Error ====================================== */
+export class ConflictError extends AppError {
+	constructor(message = 'Conflict') {
+		super(message, 409);
 	}
 }

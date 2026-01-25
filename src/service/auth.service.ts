@@ -4,6 +4,7 @@
 
 /* ====================================== Custom Modules ====================================== */
 import { AuthError } from '@/base/base-error';
+import { ConflictError } from '@/base/base-error.ts';
 import { BaseService } from '@/base/base-service';
 import { USER_ROLE } from '@/constants/constants';
 import type { LoginDTO, RegisterDTO } from '@/dto/auth.dto';
@@ -31,7 +32,7 @@ export class AuthService extends BaseService<IUser> {
 		});
 
 		if (existingUser) {
-			throw new AuthError('User already exists');
+			throw new ConflictError('User already exists');
 		}
 
 		const user = await this.userRepo.create({

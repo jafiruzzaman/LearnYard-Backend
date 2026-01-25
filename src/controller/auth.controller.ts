@@ -25,6 +25,7 @@ export class AuthController extends BaseController {
 			const user = await this.authService.register(dto);
 
 			res.status(201).json({
+				success: true,
 				message: 'User Registered Successfully',
 				data: user,
 			});
@@ -52,6 +53,7 @@ export class AuthController extends BaseController {
 					domain: env.cookies.domain,
 				})
 				.json({
+					success: true,
 					message: 'User Logged In Successfully',
 					data: result,
 				});

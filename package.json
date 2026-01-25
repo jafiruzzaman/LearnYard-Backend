@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "bun run --watch ./src/server.ts",
     "start": "bun start ./dist/server.js",
-    "test": "jest --watchAll"
+    "test": "NODE_ENV=test jest --runInBand"
   },
   "private": true,
   "devDependencies": {
